@@ -18,7 +18,7 @@
  let elements=[],scheduled=false;
  const heroItems=[...document.querySelectorAll('.hero-text > *, .hero-art, .hero-foot')];
  function register(){
-   const others=[...document.querySelectorAll('.section-head,.reel-shell,.compare-demo,.compare-copy,.filters,.gallery-tip,.project,.more-row,.service,.software-card,.about-img,.about > div:last-child,.contact-box > div')];
+   const others=[...document.querySelectorAll('.section-head,.reel-shell,.stat-card,.channel-card,.feedback-panel,.faq-item,.compare-demo,.compare-copy,.filters,.gallery-tip,.project,.more-row,.service,.software-card,.about-img,.about > div:last-child,.contact-box > div')];
    elements=[...new Set([...heroItems,...others])];
    elements.forEach((el,i)=>{
      if(el.hasAttribute('data-slide'))return;
@@ -67,8 +67,8 @@
  function hideCursor(){active=false;body.classList.remove('custom-cursor');cursor?.classList.remove('is-down');if(raf)cancelAnimationFrame(raf);raf=0}
  function draw(){
    if(!active){raf=0;return}
-   bx+=(x-22-bx)*.12;by+=(y+24-by)*.12;
-   sx+=(x-11-sx)*.075;sy+=(y-16-sy)*.075;
+   bx+=(x-9-bx)*.19;by+=(y+13-by)*.19;
+   sx+=(x-7-sx)*.13;sy+=(y-8-sy)*.13;
    blob.style.transform='translate3d('+bx+'px,'+by+'px,0) translate(-50%,-50%)';
    satellite.style.transform='translate3d('+sx+'px,'+sy+'px,0) translate(-50%,-50%)';
    raf=requestAnimationFrame(draw);
@@ -77,7 +77,7 @@
    document.addEventListener('pointermove',e=>{
      if(!enabled||e.pointerType!=='mouse'||e.target.closest('input,textarea,select,iframe,dialog')){hideCursor();return}
      x=e.clientX;y=e.clientY;arrow.style.transform='translate3d('+x+'px,'+y+'px,0)';
-     if(!active){active=true;bx=x-22;by=y+24;sx=x-11;sy=y-16;body.classList.add('custom-cursor');if(!raf)raf=requestAnimationFrame(draw)}
+     if(!active){active=true;bx=x-9;by=y+13;sx=x-7;sy=y-8;body.classList.add('custom-cursor');if(!raf)raf=requestAnimationFrame(draw)}
      cursor.classList.toggle('is-link',!!e.target.closest('a,button,.project,[tabindex]'));
    },{passive:true});
    document.addEventListener('pointerover',e=>{if(e.target.closest('iframe,input,textarea,select,dialog'))hideCursor()},{passive:true});

@@ -1,0 +1,1 @@
+(function(){try{const t=localStorage.getItem('bk-theme');if(['purple','blue','black'].includes(t))document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='purple'}catch(e){document.documentElement.dataset.theme='purple'}})();
